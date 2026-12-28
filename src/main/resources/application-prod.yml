@@ -1,0 +1,10 @@
+server:
+  forward-headers-strategy: framework
+
+auth:
+  web:
+    secure-cookie: true
+
+logging:
+  level:
+    root: INFO
