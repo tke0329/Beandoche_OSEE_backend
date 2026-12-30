@@ -1,3 +1,51 @@
 spring:
+  mvc:
+    # DevTools otherwise logs rejected request values in resolved exception messages.
+    # Application handlers record safe codes/counts; unhandled errors remain enabled.
+    log-resolved-exception: false
+  servlet:
+    multipart:
+      max-file-size: 1MB
+      max-request-size: 2MB
   application:
     name: beandoche_osee_backend
+  config:
+    import: optional:file:.env[.properties]
+  datasource:
+    url: ${DB_URL:}
+    username: ${DB_USERNAME:}
+    password: ${DB_PASSWORD:}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+
+# Tomcat otherwise logs the full contents of malformed third-party cookies at INFO.
+# Keep application/security warnings enabled without leaking cookie values.
+logging:
+  level:
+    org.apache.tomcat.util.http.parser.Cookie: WARN
+
+app:
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:5173}
+
+auth:
+  web:
+    secure-cookie: ${AUTH_COOKIE_SECURE:false}
+  kakao:
+    admin-key: ${KAKAO_ADMIN_KEY:}
+    rest-api-key: ${KAKAO_OAUTH_REST_API_KEY:}
+    client-secret: ${KAKAO_OAUTH_CLIENT_SECRET:}
+    redirect-uri: ${KAKAO_OAUTH_REDIRECT_URI:http://localhost:8080/api/auth/social/kakao/callback}
+    frontend-origin: ${OSEE_FRONTEND_ORIGIN:http://localhost:5173}
+  token:
+    jwt-secret: ${AUTH_JWT_SECRET:}
+    access-token-ttl: ${AUTH_ACCESS_TOKEN_TTL:15m}
+    session-ttl: ${AUTH_SESSION_TTL:48h}
+  google:
+    client-id: ${GOOGLE_OAUTH_CLIENT_ID:}
+    issuer: ${GOOGLE_OAUTH_ISSUER:https://accounts.google.com}
+    jwk-set-uri: ${GOOGLE_OAUTH_JWK_SET_URI:https://www.googleapis.com/oauth2/v3/certs}
+    connect-timeout: ${GOOGLE_OAUTH_CONNECT_TIMEOUT:3s}
+    read-timeout: ${GOOGLE_OAUTH_READ_TIMEOUT:3s}

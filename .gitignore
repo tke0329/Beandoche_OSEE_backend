@@ -38,3 +38,8 @@ out/
 
 ### 환경변수 ###
 .env
+
+### terraform ###
+terraform.tfstate*
+*.tfvars
+.terraform/
